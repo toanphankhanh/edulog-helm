@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: edulog-application
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/toanphankhanh/html_css.git
+    targetRevision: HEAD
+    path: /
+    helm:
+      valueFiles:
+        - values.yaml     
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: edulog
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
